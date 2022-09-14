@@ -1,5 +1,3 @@
-# HomeLander
-
 ## Home/Session
 * GET `/api` - loads the homepage/login
 * POST `/api/session` - logs in user
