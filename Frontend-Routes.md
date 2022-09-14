@@ -16,7 +16,7 @@
 * DELETE `/sites/:siteId` - delete campsite from database
 
 ## Reviews
-* GET `/api/sites/:siteId/reviews` - load all reviews for a specific campsite
-*  POST `/api/sites/:siteId/reviews` - post a review for a specific campsite
-* PUT `/api/sites/:siteId/reviews` - update/edit a review on a specific campsite
-* DELETE `/api/sites/:siteId/reviews` - delete campsite from the database
+* GET `/sites/:siteId/reviews` - load all reviews for a specific campsite
+*  POST `/sites/:siteId/reviews` - post a review for a specific campsite
+* PUT `/sites/:siteId/reviews` - update/edit a review on a specific campsite
+* DELETE `/sites/:siteId/reviews` - delete campsite from the database
