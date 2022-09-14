@@ -7,6 +7,7 @@
 ## Users
 * GET `/users/:userId` - load information about a specific user
 * PUT `/users/:userId` - update user profile information
+* GET `/users/me` - load information about the current user logged in
 
 ## Campsites
 * GET `/sites` - load all sites
