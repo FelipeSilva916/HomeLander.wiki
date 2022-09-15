@@ -303,3 +303,55 @@ Returns all the sites created by the current user.
       ]
     }
     ```
+## Get details of a Campsite from an id
+
+Returns the details of a campsite specified by its id.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/sites/:siteId
+  - Body: none
+
+  - Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "name": "A campsite",
+      "description": "A nice campsite.",
+      "latitude": "38.5816",
+      "longitude": "-121.4788",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36",
+      "numReviews": 5,
+	  "avgStarRating": 4.9,
+	  "images": ["image url"],
+      "Reviews": {
+        "id": 1,
+        "userId": 1,
+        "body": "I like this site"
+        "rating" : 5
+      }
+    }
+    ```
+  - Error response: Couldn't find a Site with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Site couldn't be found",
+      "statusCode": 404
+    }
+    ```
