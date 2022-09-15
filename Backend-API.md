@@ -231,6 +231,70 @@ user's information.
       }
     }
     ```
+## Create a Campsite
+
+Creates and returns a new campsite.
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/sites
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+       "name": "The site",
+       "description": "A nice campsite."         
+       "latitude": "38.5816",
+       "longitude": "-121.4788",
+       "previewImage" : "image URL"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+	  "id": 1,
+	  "userId": 1,
+      "name": "The site",
+      "description": "A nice campsite."         
+      "latitude": "38.5816",
+      "longitude": "-121.4788",
+      "previewImage" : "image URL"
+	  "createdAt": "2021-11-19 20:39:36",
+	  "updatedAt": "2021-11-19 20:39:36"
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+	  "message": "Validation Error",
+	  "statusCode": 400,
+	  "errors": {
+	    "latitude": "Latitude is not valid",
+	    "longitude": "Longitude is not valid",
+	    "name": "Name must be less than 50 characters",
+	    "description": "Description is required",
+  }
+    }
+    ```
+
 ## Get all Campsites
 
 Returns all the campsites.
