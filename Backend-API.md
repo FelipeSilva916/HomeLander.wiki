@@ -540,7 +540,7 @@ Returns all the albums created by the specified artist.
           "imageUrl": "image url"
     }
     ```
-## Delete an Review
+## Delete a Review
 
 Deletes an existing review.
 
@@ -577,5 +577,87 @@ Deletes an existing review.
     {
       "message": "Review couldn't be found",
       "statusCode": 404
+    }
+    ```
+## Create a Review
+
+Creates and returns new reviews for a campsite by ID.
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - URL: /api/spots/:spotId/reviews
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "body": "I love this place",
+      "rating": 5
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "spotId" : 1,
+      "body": "I love this place",
+      "rating": 5,
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-19 20:39:36",
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "body": "Review body is required",
+        "rating": "A rating must be from 1 to 5"
+      }
+    }
+    ```
+    - Error response: Couldn't find a campsite with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Campsite couldn't be found",
+      "statusCode": 404
+    }
+    ```
+- Error response: Review for this campsite already exists from this user.
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Review for this campsite already exists from this user.",
+      "statusCode": 403
     }
     ```
