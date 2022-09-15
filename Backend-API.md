@@ -355,3 +355,149 @@ Returns the details of a campsite specified by its id.
       "statusCode": 404
     }
     ```
+## Edit a Site
+
+Updates and returns an existing site.
+
+- Require Authentication: true
+- Require proper authorization: Site must belong to the current user
+- Request
+
+  - Method: PUT
+  - URL: api/sites/:siteId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "name": "Site name",
+      "description": "A nice campgroud.",
+      "previewImage": "image url"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "name": "Nice new name",
+      "description": "Nice new description.",
+      "previewImage": "image url"
+      "latitude": "38.5816",
+      "longitude": "-121.4788",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 20:00:00",
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "name": "name title is required",
+        "description": "description"
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Site with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Site couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## Delete a Site
+
+Deletes an existing campsite.
+
+- Require Authentication: true
+- Require proper authorization: Campsite must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /sites/:siteId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a Site with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Site couldn't be found",
+      "statusCode": 404
+    }
+    ```
+## Get all Reviews created by the Current User
+
+Returns all the reviews created by the current user.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /my/reviews
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "body": "Description of place .",
+          "rating" : 5,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+        }
+      ]
+    }
+    ```
