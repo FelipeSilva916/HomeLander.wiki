@@ -480,38 +480,7 @@ Deletes an existing campsite.
       "statusCode": 404
     }
     ```
-## Get all Reviews created by the Current User
 
-Returns all the reviews created by the current user.
-
-- Require Authentication: true
-- Request
-
-  - Method: GET
-  - URL: /my/reviews
-  - Body: none
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "Reviews": [
-        {
-          "id": 1,
-          "userId": 1,
-          "body": "Description of place .",
-          "rating" : 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-        }
-      ]
-    }
-    ```
 ## Add an Image to a Site based on the Site's id.
 
 Returns all the albums created by the specified artist.
@@ -659,5 +628,37 @@ Creates and returns new reviews for a campsite by ID.
     {
       "message": "Review for this campsite already exists from this user.",
       "statusCode": 403
+    }
+    ```
+## Get all Reviews created by the Current User
+
+Returns all the reviews created by the current user.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /my/reviews
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "body": "Description of place .",
+          "rating" : 5,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+        }
+      ]
     }
     ```
