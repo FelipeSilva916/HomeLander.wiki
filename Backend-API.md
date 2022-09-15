@@ -512,3 +512,31 @@ Returns all the reviews created by the current user.
       ]
     }
     ```
+## Add an Image to a Site based on the Site's id.
+
+Returns all the albums created by the specified artist.
+
+- Require Authentication: true
+- Require proper authorization: The site must belong to the current user
+- Request
+
+  - Method: POST
+  - URL: /api/spots/:spotId/images
+  - Body:
+	```json 
+	{ "imageUrl" : "imageUrl" }
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+          "id": 1,
+          "userId": 1,
+          "imageUrl": "image url"
+    }
+    ```
