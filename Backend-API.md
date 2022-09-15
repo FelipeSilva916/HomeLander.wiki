@@ -303,7 +303,7 @@ Returns all the sites created by the current user.
       ]
     }
     ```
-## Get details of a Campsite from an id
+## Get details of a Campsite by id
 
 Returns the details of a campsite specified by its id.
 
@@ -311,10 +311,10 @@ Returns the details of a campsite specified by its id.
 - Request
 
   - Method: GET
-  - URL: /api/sites/:siteId
+  - URL: api/sites/:siteId
   - Body: none
 
-  - Successful Response
+- Successful Response
 
   - Status Code: 200
   - Headers:
@@ -325,24 +325,34 @@ Returns the details of a campsite specified by its id.
     {
       "id": 1,
       "userId": 1,
-      "name": "A campsite",
-      "description": "A nice campsite.",
+      "name": "Site name",
+      "description": "Cool camp site.",
       "latitude": "38.5816",
       "longitude": "-121.4788",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36",
-      "numReviews": 5,
-	  "avgStarRating": 4.9,
-	  "images": ["image url"],
-      "Reviews": {
+      "previewImage": "image url",
+      "CampsiteImages": {
         "id": 1,
-        "userId": 1,
-        "body": "I like this site"
-        "rating" : 5
-      }
+        "campsiteId" : 1,
+        "userId" : 1,
+        "image": ["image url"]
+      },
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "campsiteId": 1,
+          "body": "A nice description.",
+          "rating": 5,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+        }
+      ]
     }
     ```
-  - Error response: Couldn't find a Site with the specified id
+
+- Error response: Couldn't find a Campsite with the specified id
 
   - Status Code: 404
   - Headers:
@@ -351,16 +361,17 @@ Returns the details of a campsite specified by its id.
 
     ```json
     {
-      "message": "Site couldn't be found",
+      "message": "Campsite couldn't be found",
       "statusCode": 404
     }
     ```
+
 ## Edit a Site
 
 Updates and returns an existing site.
 
 - Require Authentication: true
-- Require proper authorization: Site must belong to the current user
+- Require proper authorization: The site must belong to the current user
 - Request
 
   - Method: PUT
