@@ -330,7 +330,7 @@ Returns all the campsites.
       ]
     }
     ```
-## Get all Campsites created by the Current User
+## Get all Campsites by the Current User
 
 Returns all the sites created by the current user.
 
@@ -365,7 +365,7 @@ Returns all the sites created by the current user.
       ]
     }
     ```
-## Get details of a Campsite by id
+## Get details of a Campsite by ID
 
 Returns the details of a campsite specified by its id.
 
@@ -543,7 +543,7 @@ Deletes an existing campsite.
     }
     ```
 
-## Add an Image to a Site based on the Site's id.
+## Add an image to a campsite by ID.
 
 Returns all the albums created by the specified artist.
 
