@@ -233,3 +233,73 @@ user's information.
       }
     }
     ```
+## Get all Campsites
+
+Returns all the campsites.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/sites
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Campsites": [
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "The site",
+          "description": "A nice campsite.",
+          "latitude": "38.5816",
+          "longitude": "-121.4788",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "previewImage" : "image url"
+        }
+      ]
+    }
+    ```
+## Get all Campsites created by the Current User
+
+Returns all the sites created by the current user.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /api/my/sites
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Campsite": [
+        {
+          "id": 1,
+          "userId": 1,
+          "name": "A campsite",
+          "description": "A nice campsite.",
+          "latitude": "38.5816",
+          "longitude": "-121.4788",
+          "previewImage": "image url"
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+        }
+      ]
+    }
+    ```
