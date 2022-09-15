@@ -660,3 +660,73 @@ Returns all the reviews created by the current user.
       ]
     }
     ```
+## Edit a Review
+
+Updates and returns an existing review.
+
+- Require Authentication: true
+- Require proper authorization: Review must belong to the current user
+- Request
+
+  - Method: PUT
+  - URL: /api/spots/:spotId/reviews/:reviewId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "review": "Edit my review.",
+      "rating": 5
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+       "id": 1,
+       "userId": 1,
+       "body": "Edit of my review.",
+       "rating" : 5,
+       "createdAt": "2021-11-19 20:39:36",
+       "updatedAt": "2021-11-19 20:39:36",
+    }
+    ```
+
+- Error Response: Body validation error
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Validation Error",
+      "statusCode": 400,
+      "errors": {
+        "body": "Body is required"
+        "rating": "A rating must be from 1 to 5"
+      }
+    }
+    ```
+
+- Error response: Couldn't find a review with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Playlist couldn't be found",
+      "statusCode": 404
+    }
+    ```
