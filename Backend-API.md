@@ -802,7 +802,7 @@ Returns all the favorite campsites by the current user.
 - Request
 
   - Method: GET
-  - URL: /campsites
+  - URL: /favorites
   - Body: none
 
 - Successful Response
