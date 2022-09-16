@@ -25,4 +25,4 @@
 ## Favorites
 * GET `/favorites` - load all favorites of the current user
 * POST `/favorites` - add campsite to favorites list
-* DELETE `/favorites` - remove campsite from favorite list
+* DELETE `/favorites/:siteId` - remove campsite from favorite list
