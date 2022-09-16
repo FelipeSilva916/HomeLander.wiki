@@ -794,3 +794,35 @@ Updates and returns an existing review.
       "statusCode": 404
     }
     ```
+## Get all Favorite Campsites of the current user
+
+Returns all the favorite campsites by the current user.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /campsites
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Favorites": [
+        {
+          "id": 1,
+          "userId": 1,
+          "campsiteId": 1,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          "previewImage": "image url"
+        }
+      ]
+    }
+    ```
