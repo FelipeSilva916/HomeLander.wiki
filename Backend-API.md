@@ -826,3 +826,42 @@ Returns all the favorite campsites by the current user.
       ]
     }
     ```
+## Delete from Favorite
+
+Deletes an existing campsite from favorite list
+
+- Require Authentication: true
+- Require proper authorization: Favorites must belong to the current user
+- Request
+
+  - Method: DELETE
+  - URL: /favorites/:favoriteId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted",
+      "statusCode": 200
+    }
+    ```
+
+- Error response: Couldn't find a favorite site with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Campsite couldn't be found",
+      "statusCode": 404
+    }
+    ```
