@@ -865,3 +865,50 @@ Deletes an existing campsite from favorite list
       "statusCode": 404
     }
     ```
+## Add Campsite to Favorite list
+
+Add a campsite to the favorite list based on Campsite ID
+
+- Require Authentication: true
+- Require proper authorization: Favorite list must belong to the current user
+- Request
+
+  - Method: POST
+  - URL: /favorites
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "campsiteId": 1
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "campsiteId": 1,
+    }
+    ```
+
+- Error response: Couldn't find a Campsite with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Campsite couldn't be found",
+      "statusCode": 404
+    }
+    ```
