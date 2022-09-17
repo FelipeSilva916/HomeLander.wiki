@@ -428,7 +428,7 @@ Returns the details of a campsite specified by its id.
     }
     ```
 
-## Edit a Site
+## Edit a Campsite
 
 Updates and returns an existing site.
 
@@ -503,7 +503,7 @@ Updates and returns an existing site.
     }
     ```
 
-## Delete a Site
+## Delete a Campsite
 
 Deletes an existing campsite.
 
@@ -543,12 +543,9 @@ Deletes an existing campsite.
     }
     ```
 
-## Add an image to a campsite by ID.
-
-Returns all the albums created by the specified artist.
+## Add image to a campsite by ID.
 
 - Require Authentication: true
-- Require proper authorization: The site must belong to the current user
 - Request
 
   - Method: POST
@@ -790,7 +787,7 @@ Updates and returns an existing review.
 
     ```json
     {
-      "message": "Playlist couldn't be found",
+      "message": "Review couldn't be found",
       "statusCode": 404
     }
     ```
@@ -828,14 +825,14 @@ Returns all the favorite campsites by the current user.
     ```
 ## Delete from Favorite
 
-Deletes an existing campsite from favorite list
+Deletes an existing campsite from the favorite list
 
 - Require Authentication: true
 - Require proper authorization: Favorites must belong to the current user
 - Request
 
   - Method: DELETE
-  - URL: /favorites/:favoriteId
+  - URL: /api/favorites/:favoriteId
   - Body: none
 
 - Successful Response
@@ -874,7 +871,7 @@ Add a campsite to the favorite list based on Campsite ID
 - Request
 
   - Method: POST
-  - URL: /favorites
+  - URL: /api/favorites
   - Headers:
     - Content-Type: application/json
   - Body:
