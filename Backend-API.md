@@ -409,7 +409,8 @@ Returns the details of a campsite specified by its id.
           "rating": 5,
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
-        }
+        },
+      "averageRating": 4.5
       ]
     }
     ```
