@@ -431,23 +431,21 @@ Returns the details of a campsite specified by its id.
 
 ## Edit a Campsite
 
-Updates and returns an existing site.
+Updates and returns an existing campsite's description.
 
 - Require Authentication: true
 - Require proper authorization: The site must belong to the current user
 - Request
 
   - Method: PUT
-  - URL: api/sites/:siteId
+  - URL: api/campsites/:siteId
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-      "name": "Site name",
-      "description": "A nice campgroud.",
-      "previewImage": "image url"
+      "description": "A nice campground.",
     }
     ```
 
@@ -462,7 +460,7 @@ Updates and returns an existing site.
     {
       "id": 1,
       "userId": 1,
-      "name": "Nice new name",
+      "name": "Name",
       "description": "Nice new description.",
       "previewImage": "image url"
       "latitude": "38.5816",
@@ -484,8 +482,7 @@ Updates and returns an existing site.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-        "name": "name title is required",
-        "description": "description"
+        "description": "description is required"
       }
     }
     ```
@@ -499,7 +496,7 @@ Updates and returns an existing site.
 
     ```json
     {
-      "message": "Site couldn't be found",
+      "message": "Campsite couldn't be found",
       "statusCode": 404
     }
     ```
