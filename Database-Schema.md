@@ -1,1 +1,1 @@
-![database schema for HomeLander](https://homelander.s3.us-west-1.amazonaws.com/Screen+Shot+2022-09-13+at+7.59.06+PM.png)
+![database schema](https://u.cubeupload.com/felipe916/ScreenShot20221009at.png)
